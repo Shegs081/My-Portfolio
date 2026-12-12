@@ -1,0 +1,24 @@
+.intro,#contact{position:relative;isolation:isolate}
+.orbit{position:absolute;z-index:-1;pointer-events:none;width:17%;transition:transform .8s ease-out}
+.left{top:24%;left:-1%;transform:translate(calc(var(--x,0)*16px),calc(var(--y,0)*13px))}
+.right{top:36%;right:0;width:15%;transform:translate(calc(var(--x,0)*-19px),calc(var(--y,0)*-15px))}
+.orbit svg{display:block;width:100%;animation:float 8s ease-in-out infinite alternate;filter:drop-shadow(0 0 14px #e32a2029)}
+.right svg{animation-duration:6s;animation-delay:-4s;animation-direction:alternate-reverse}
+@keyframes float{from{transform:translateY(-7%) rotate(-14deg)}to{transform:translateY(8%) rotate(18deg)}}
+#contact .orbit{width:12%;top:25%}
+#motion{position:fixed;z-index:5;bottom:16px;left:16px;padding:10px 15px;background:#111e;border:1px solid #ffffff40;color:#eee;border-radius:30px;font:14px Arial;letter-spacing:0;transform:none}
+#motion[hidden]{display:none}
+#motion:hover{border-color:var(--red)}
+footer{padding-bottom:80px}
+.paused .orbit svg{animation-play-state:paused}
+.paused *{transition:none!important;scroll-behavior:auto}
+.paused .art:hover img,.paused #word:hover{transform:none}
+@media(max-width:760px){.intro{padding-top:82px}.intro .left{top:2%;width:19%}.intro .right{top:3%;width:17%}#contact .orbit{top:6%;width:15%}#motion{bottom:9px;left:9px}}
+@media(prefers-reduced-motion:reduce){.orbit svg{animation:none}.orbit{transform:none}}
+.follower{position:fixed;top:0;left:0;pointer-events:none;z-index:1000;opacity:0;transition:opacity .14s}
+.follower.visible{opacity:1}
+.follower:before{content:"";position:absolute;left:-16px;top:-16px;width:30px;height:30px;border-radius:50%;border:1px solid #ff574b;box-shadow:0 0 12px #fa453830,inset 0 0 10px #fa453815;transition:transform .2s,background-color .2s,border-color .2s}
+.follower.over:before{transform:scale(1.55);border-color:#ff968a;background:#ff483820}
+.follower.down:before{transform:scale(.72)}
+.paused .follower{display:none}
+@media(prefers-reduced-motion:reduce),(forced-colors:active){.follower{display:none}}
